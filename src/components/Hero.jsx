@@ -92,7 +92,7 @@ export default function Hero({ onCtaClick }) {
         {/* Center Content Card */}
         <article className="hero-content">
 
-            <h1>SaleRev-Ai Is Your <span>Dental Patient Booking System.</span></h1>
+            <h1>Salerev AI Is Your <span>Dental Patient Booking System.</span></h1>
             
             <h2 className="hero-subtitle">
                 Turn More of Your Dental Leads Into Confirmed Appointments, Automatically

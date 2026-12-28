@@ -1,24 +1,15 @@
 import React, { useState } from 'react';
-import LegalModal from './LegalModal';
+import { Link } from 'react-router-dom';
 import ServiceModal from './ServiceModal';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
-  const [legalModalTitle, setLegalModalTitle] = useState('');
   const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
   const [activeService, setActiveService] = useState('');
 
-  const openServiceModal = (e, serviceName) => {
-    e.preventDefault();
+  const openServiceModal = (serviceName) => {
     setActiveService(serviceName);
     setIsServiceModalOpen(true);
-  };
-
-  const openLegalModal = (e, title) => {
-    e.preventDefault();
-    setLegalModalTitle(title);
-    setIsLegalModalOpen(true);
   };
 
   return (
@@ -120,6 +111,12 @@ export default function Footer() {
             font-weight: 500;
             color: #94a3b8;
             transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
         }
         .footer-link-icon {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -180,13 +177,13 @@ export default function Footer() {
                   
                   <div className="footer-col-main">
                       <div className="mb-6">
-                          <img src="https://res.cloudinary.com/dvikl5pda/image/upload/c_scale,w_280,f_auto,q_auto/v1784148593/logo-without-bg-white_rhu62f.png" alt="SaleRev Logo" width="140" height="40" className="footer-logo" loading="lazy" decoding="async" />
+                          <img src="https://res.cloudinary.com/dvikl5pda/image/upload/c_scale,w_280,f_auto,q_auto/v1784148593/logo-without-bg-white_rhu62f.png" alt="Salerev AI Logo" width="140" height="40" className="footer-logo" loading="lazy" decoding="async" />
                       </div>
                       <p className="footer-desc">
-                          SaleRev AI helps ambitious businesses and brands with AI-driven, advanced digital marketing services. Start building visibility, growth, and success with us today.
+                          Salerev AI helps ambitious businesses and brands with AI-driven, advanced digital marketing services. Start building visibility, growth, and success with us today.
                       </p>
                       <div className="footer-badge">
-                          <strong>SaleRev AI</strong> <span>|</span> A Product by TWS
+                          <strong>Salerev AI</strong> <span>|</span> A Product by TWS
                       </div>
                   </div>
 
@@ -209,9 +206,9 @@ export default function Footer() {
                       <ul className="footer-list space-y-3">
                           {['SEO','Paid Media (SEM)','Branding','Web Development','Custom Software','AI Automation'].map(s => (
                               <li key={s}>
-                                  <a href="#" className="footer-link" onClick={(e) => openServiceModal(e, s)}>
-                                      <span className="footer-link-icon">▶</span> {s}
-                                  </a>
+                                  <button type="button" className="footer-link" onClick={() => openServiceModal(s)}>
+                                      <span className="footer-link-icon" aria-hidden="true">▶</span> {s}
+                                  </button>
                               </li>
                           ))}
                       </ul>
@@ -221,7 +218,7 @@ export default function Footer() {
 
               <div className="footer-bottom">
                   <div className="copyright">
-                      © Copyright <span id="current-year">{currentYear}</span> by <strong>SaleRev</strong>. All rights reserved.
+                      © Copyright <span id="current-year">{currentYear}</span> by <strong>Salerev AI</strong>. All rights reserved.
                   </div>
                   <div className="footer-socials" style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
                       <a href="https://www.instagram.com/salerevai/" target="_blank" rel="noopener noreferrer" className="footer-contact-link" aria-label="Instagram">
@@ -235,18 +232,13 @@ export default function Footer() {
                       </a>
                   </div>
                   <div className="footer-legal">
-                      <a href="#" onClick={(e) => openLegalModal(e, 'Privacy Policy')}>Privacy Policy</a>
-                      <a href="#" onClick={(e) => openLegalModal(e, 'Terms of Service')}>Terms of Service</a>
-                      <a href="#" onClick={(e) => openLegalModal(e, 'Cookie Policy')}>Cookie Policy</a>
+                      <Link to="/privacy-policy">Privacy Policy</Link>
+                      <Link to="/terms-of-service">Terms of Service</Link>
+                      <Link to="/cookie-policy">Cookie Policy</Link>
                   </div>
               </div>
           </div>
       </footer>
-      <LegalModal 
-        isOpen={isLegalModalOpen} 
-        onClose={() => setIsLegalModalOpen(false)} 
-        title={legalModalTitle} 
-      />
       <ServiceModal 
         isOpen={isServiceModalOpen} 
         onClose={() => setIsServiceModalOpen(false)} 

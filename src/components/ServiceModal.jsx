@@ -11,7 +11,7 @@ const servicesData = {
   'Paid Media (SEM)': {
     title: 'Paid Media (SEM)',
     headline: 'Turn Ad Spend Into Booked Consultations, Not Just Clicks',
-    body1: 'Running ads without a booking system behind them just means you\'re paying to lose leads faster. We build and manage Google and Meta ad campaigns specifically for dental practices, then connect them directly into SaleRev-Ai so every click gets followed up on automatically — no lead left to go cold in an inbox.',
+    body1: 'Running ads without a booking system behind them just means you\'re paying to lose leads faster. We build and manage Google and Meta ad campaigns specifically for dental practices, then connect them directly into Salerev AI so every click gets followed up on automatically — no lead left to go cold in an inbox.',
     body2: 'What\'s included: campaign strategy, ad creative, audience targeting, conversion tracking, and continuous budget optimization to lower your cost per booked patient.'
   },
   'Branding': {
@@ -35,7 +35,7 @@ const servicesData = {
   'AI Automation': {
     title: 'AI Automation',
     headline: 'Never Miss Another Patient Inquiry, Day or Night',
-    body1: 'This is the core of SaleRev-Ai: an AI system that instantly answers, qualifies, and books patient leads around the clock — then follows up automatically with anyone who doesn\'t book right away, so no inquiry goes cold. It plugs directly into your CRM and calendar, so nothing falls through the cracks between "someone reached out" and "appointment confirmed."',
+    body1: 'This is the core of Salerev AI: an AI system that instantly answers, qualifies, and books patient leads around the clock — then follows up automatically with anyone who doesn\'t book right away, so no inquiry goes cold. It plugs directly into your CRM and calendar, so nothing falls through the cracks between "someone reached out" and "appointment confirmed."',
     body2: 'What\'s included: 24/7 AI lead response, automatic appointment booking, CRM/calendar sync, and ongoing SMS/email follow-up for leads that don\'t convert immediately.'
   }
 };
@@ -53,6 +53,15 @@ export default function ServiceModal({ isOpen, onClose, serviceName }) {
       document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -220,10 +229,10 @@ export default function ServiceModal({ isOpen, onClose, serviceName }) {
         }
       `}</style>
       <div className="service-modal-overlay" onClick={onClose}>
-        <div className="service-modal-container" onClick={(e) => e.stopPropagation()}>
+        <div className="service-modal-container" role="dialog" aria-modal="true" aria-labelledby="service-modal-title" onClick={(e) => e.stopPropagation()}>
           <div className="service-modal-header">
-            <h3 className="service-modal-title">{data.title}</h3>
-            <button className="service-modal-close" onClick={onClose} aria-label="Close">
+            <h3 className="service-modal-title" id="service-modal-title">{data.title}</h3>
+            <button className="service-modal-close" autoFocus onClick={onClose} aria-label="Close">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>

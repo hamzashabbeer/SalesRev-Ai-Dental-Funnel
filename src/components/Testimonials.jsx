@@ -161,41 +161,41 @@ export default function Testimonials({ onCtaClick }) {
                         </div>
                     </div>
 
-                    {/* Card 2: Linda */}
+                    {/* Card 2: Betti */}
                     <div className="testi-card">
-                        <VideoFacade videoId="K0iYAuDzSVA" title="Client Testimonial for Linda" />
+                        <VideoFacade videoId="K0iYAuDzSVA" title="Client Testimonial for Betti" />
                         <div className="tc-content">
                             <svg className="tc-quote-icon" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                             </svg>
                             <p className="tc-quote-text">
-                                "Linda, a business owner, captured previously lost leads and <b>dramatically increased appointments</b> by using SaleRev-Ai for instant, automated follow-ups."
+                                "A business owner increased their lead close rate by <b>43% in the first month</b> by using Salerev AI to provide instant, 24/7 responses to customer inquiries."
                             </p>
                             <div className="tc-author">
-                                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop&dpr=1" alt="Linda" width="52" height="52" className="tc-avatar" loading="lazy" decoding="async" />
+                                <img src="/betti-avatar.jpg" alt="Betti" width="52" height="52" className="tc-avatar" loading="lazy" decoding="async" />
                                 <div className="tc-author-details">
-                                    <span className="tc-name">Linda</span>
+                                    <span className="tc-name">Betti</span>
                                     <span className="tc-role">Business Owner</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Card 3: Deborah */}
+                    {/* Card 3: Linda */}
                     <div className="testi-card">
-                        <VideoFacade videoId="n2ClOdFNN4g" title="Client Testimonial for Deborah" />
+                        <VideoFacade videoId="n2ClOdFNN4g" title="Client Testimonial for Linda" />
                         <div className="tc-content">
                             <svg className="tc-quote-icon" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                             </svg>
                             <p className="tc-quote-text">
-                                "Deborah Williamson, CEO & Founder of Purity Wellness, achieved outstanding results with our database reactivation strategy generating <b>$247,000 in just 2 months.</b>"
+                                "Linda, a business owner, captured previously lost leads and <b>dramatically increased appointments</b> by using Salerev AI for instant, automated follow-ups."
                             </p>
                             <div className="tc-author">
-                                <img src="https://storage.googleapis.com/msgsndr/gShNfLlJxL4QxP5QFBhr/media/68c20b1144a66350e626f0c3.jpeg" alt="Deborah Williamson" width="52" height="52" className="tc-avatar" loading="lazy" decoding="async" />
+                                <img src="/linda-avatar.jpg" alt="Linda" width="52" height="52" className="tc-avatar" loading="lazy" decoding="async" />
                                 <div className="tc-author-details">
-                                    <span className="tc-name">Deborah Williamson</span>
-                                    <span className="tc-role">CEO of Purity Wellness</span>
+                                    <span className="tc-name">Linda</span>
+                                    <span className="tc-role">Business Owner</span>
                                 </div>
                             </div>
                         </div>

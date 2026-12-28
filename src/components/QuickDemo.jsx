@@ -1,27 +1,10 @@
-import React, { useState, useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
+import BookingCalendar from './BookingCalendar';
 import { useLocation } from 'react-router-dom';
 
 export default function QuickDemo() {
   const location = useLocation();
-  const [calendarUrl, setCalendarUrl] = useState("https://api.leadconnectorhq.com/widget/booking/126s12QvrnMSGF1mSNpB");
-
-  useEffect(() => {
-    if (location.search) {
-      setCalendarUrl(`https://api.leadconnectorhq.com/widget/booking/126s12QvrnMSGF1mSNpB${location.search}`);
-    }
-
-    const scriptId = 'leadconnector-script';
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script');
-      script.src = 'https://link.msgsndr.com/js/form_embed.js';
-      script.id = scriptId;
-      script.type = 'text/javascript';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  }, [location.search]);
 
   return (
     <div className="quick-demo-page">
@@ -273,22 +256,6 @@ export default function QuickDemo() {
             color: var(--navy);
         }
 
-        .calendar-embed-wrapper {
-            padding: 0;
-            width: 100%;
-            height: 900px;
-            background: #ffffff;
-            overflow: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .calendar-embed-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
         /* --- RESPONSIVE DESIGN --- */
         @media (max-width: 768px) {
             .booking-container { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
@@ -297,7 +264,6 @@ export default function QuickDemo() {
             .benefit-list { width: 100%; max-width: 480px; text-align: left; }
             .quick-demo-page main { padding: 4.5rem 0 4rem; }
             .booking-headline { font-size: 2.8rem; }
-            .calendar-embed-wrapper { height: 550px; }
         }
       `}</style>
 
@@ -309,13 +275,13 @@ export default function QuickDemo() {
               
               <div className="content-col">
                   <div className="booking-logo-wrapper">
-                      <img src="https://res.cloudinary.com/dvikl5pda/image/upload/v1784148657/logo-without-bg-black_rt0bee.png" alt="SaleRev-Ai Logo" />
+                      <img src="https://res.cloudinary.com/dvikl5pda/image/upload/v1784148657/logo-without-bg-black_rt0bee.png" alt="Salerev AI Logo" />
                   </div>
                   
                   <div className="eyebrow-red">Book Your Demo</div>
                   <h1 className="booking-headline">Let's automate your <span>dental patient booking.</span></h1>
                   <p className="booking-subhead">
-                      Select a time on the calendar to schedule a brief, 15-minute walkthrough. We’ll show you exactly how the system works and answer any questions you have.
+                      Select a time on the calendar to schedule a brief, 30-minute walkthrough. We’ll show you exactly how the system works and answer any questions you have.
                   </p>
 
                   <div className="benefit-list">
@@ -347,16 +313,7 @@ export default function QuickDemo() {
                           <span className="calendar-header-text">Book free demo</span>
                       </div>
                       
-                      <div className="calendar-embed-wrapper">
-                          <iframe 
-                            src={calendarUrl} 
-                            allow="payment"
-                            style={{ width: '100%', border: 'none', overflow: 'hidden' }} 
-                            scrolling="no" 
-                            id="126s12QvrnMSGF1mSNpB_1792679058997"
-                            title="Quick Demo Booking Calendar"
-                          ></iframe>
-                      </div>
+                      <BookingCalendar search={location.search} />
                   </div>
               </div>
 

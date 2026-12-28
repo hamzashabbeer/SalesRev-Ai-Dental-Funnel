@@ -48,7 +48,7 @@ export default function FAQ({ onCtaClick }) {
                     <div className="faq-header-left">
                         <div className="eyebrow-red">Objections Handled</div>
                         <h2>Frequently Asked <span className="highlight">Questions</span></h2>
-                        <p>Find straightforward answers to the most common questions about how SaleRevAi integrates and delivers results.</p>
+                        <p>Find straightforward answers to the most common questions about how Salerev AI integrates and delivers results.</p>
                     </div>
 
                     <div className="faq-sidebar-card">
@@ -59,7 +59,7 @@ export default function FAQ({ onCtaClick }) {
                         </div>
                         <div className="fsc-content">
                             <h3>Still have questions?</h3>
-                            <p>We're here to help you understand exactly how SaleRevAi can fit into your specific workflow.</p>
+                            <p>We're here to help you understand exactly how Salerev AI can fit into your specific workflow.</p>
                         </div>
                         <Link to="/book-demo" className="btn-primary" style={{ width: '100%' }} onClick={handleCtaClick}>
                             Talk to our team
@@ -75,16 +75,23 @@ export default function FAQ({ onCtaClick }) {
                 <div className="faq-container">
                     {faqs.map((faq, index) => (
                       <div className={`faq-item ${openIndex === index ? 'active' : ''}`} key={index}>
-                          <div className="faq-question" onClick={() => toggle(index)}>
+                          <button
+                            type="button"
+                            className="faq-question"
+                            id={`faq-question-${index}`}
+                            aria-expanded={openIndex === index}
+                            aria-controls={`faq-answer-${index}`}
+                            onClick={() => toggle(index)}
+                          >
                               {faq.q}
-                              <div className="faq-icon">
+                              <span className="faq-icon" aria-hidden="true">
                                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px' }}>
                                       <line x1="12" y1="5" x2="12" y2="19"></line>
                                       <line x1="5" y1="12" x2="19" y2="12"></line>
                                   </svg>
-                              </div>
-                          </div>
-                          <div className="faq-answer">
+                              </span>
+                          </button>
+                          <div className="faq-answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`}>
                               <p>{faq.a}</p>
                           </div>
                       </div>

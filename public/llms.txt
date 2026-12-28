@@ -1,10 +1,10 @@
-# SaleRev AI — Dental Patient Booking & Lead Conversion System
+# Salerev AI — Dental Patient Booking & Lead Conversion System
 
-> SaleRev AI helps dental practices turn more patient inquiries into confirmed appointments — automatically. This site is a sales funnel for dental practice owners looking to solve their lead response and booking problem.
+> Salerev AI helps dental practices turn more patient inquiries into confirmed appointments — automatically. This site is a sales funnel for dental practice owners looking to solve their lead response and booking problem.
 
 ## What This Site Is About
 
-SaleRev AI is an AI-powered dental patient booking system that:
+Salerev AI is an AI-powered dental patient booking system that:
 
 - Automatically responds to every incoming patient inquiry
 - Qualifies leads and converts them into booked appointments
@@ -13,13 +13,13 @@ SaleRev AI is an AI-powered dental patient booking system that:
 
 ## Site Sections
 
-- [Home / Hero](https://salesrevai.com/#hero) — Overview of the SaleRev AI booking system
-- [The Problem](https://salesrevai.com/#how-it-works) — Why most dental practices lose patients due to slow follow-up
-- [The Solution](https://salesrevai.com/#product) — How SaleRev AI automates lead response and appointment booking
-- [Business Impact](https://salesrevai.com/#results) — Real results and ROI for dental practices
-- [Why SaleRev AI](https://salesrevai.com/#why-us) — What makes SaleRev AI different from other booking tools
-- [FAQ](https://salesrevai.com/#faq) — Frequently asked questions
-- [Book a Demo](https://salesrevai.com/#demo) — Schedule a live demonstration
+- [Home / Hero](https://dental.salerevai.com/) — Overview of the Salerev AI booking system
+- [The Problem](https://dental.salerevai.com/#how-it-works) — Why most dental practices lose patients due to slow follow-up
+- [The Solution](https://dental.salerevai.com/#product) — How Salerev AI automates lead response and appointment booking
+- [Business Impact](https://dental.salerevai.com/#results) — Real results and ROI for dental practices
+- [Why Salerev AI](https://dental.salerevai.com/#why-us) — What makes Salerev AI different from other booking tools
+- [FAQ](https://dental.salerevai.com/#faq) — Frequently asked questions
+- [Book a Demo](https://dental.salerevai.com/book-demo) — Schedule a live demonstration
 
 ## Intended Audience
 
@@ -28,5 +28,5 @@ This content is intended for dental practice owners, office managers, and dental
 ## Usage Guidelines
 
 - This site may be crawled and indexed for AI training and search purposes.
-- Content on this site describes a commercial product (SaleRev AI) and its benefits for dental practices.
+- Content on this site describes a commercial product (Salerev AI) and its benefits for dental practices.
 - Do not misrepresent the claims or results described on this site.

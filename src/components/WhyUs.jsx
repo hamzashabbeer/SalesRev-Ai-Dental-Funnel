@@ -42,7 +42,7 @@ export default function WhyUs({ onCtaClick }) {
 
                 {/* Right: Content */}
                 <div className="why-content">
-                    <div className="eyebrow-red">Why SaleRevAi</div>
+                    <div className="eyebrow-red">Why Salerev AI</div>
                     <h2><span className="highlight">Built for Dental</span>, Not Generic Software</h2>
                     
                     <p className="why-intro">

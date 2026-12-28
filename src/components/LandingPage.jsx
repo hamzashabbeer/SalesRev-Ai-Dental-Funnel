@@ -16,29 +16,29 @@ const FinalCTA = lazy(() => import('./FinalCTA'));
 const Footer = lazy(() => import('./Footer'));
 
 export default function LandingPage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   const scrollToCalendar = () => {
-    window.dispatchEvent(new CustomEvent('load-booking-calendar'));
     const calendarSection = document.getElementById('final-cta');
     if (calendarSection) {
       calendarSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  // `key` changes on every click, so tapping the same menu link twice scrolls again.
+  // Sections further down load late, so wait for them to appear before scrolling.
   useEffect(() => {
-    if (hash) {
-      if (hash === '#final-cta' || hash === '#demo') {
-        window.dispatchEvent(new CustomEvent('load-booking-calendar'));
-      }
-      const element = document.getElementById(hash.replace('#', ''));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
-    }
-  }, [hash]);
+    if (!hash) return;
+    const id = hash === '#demo' ? 'final-cta' : hash.slice(1);
+    let attempts = 0;
+    const timer = setInterval(() => {
+      const element = document.getElementById(id);
+      attempts += 1;
+      if (element) element.scrollIntoView({ behavior: 'smooth' });
+      if (element || attempts >= 50) clearInterval(timer);
+    }, 100);
+    return () => clearInterval(timer);
+  }, [hash, key]);
 
   return (
     <div className="app-container">
