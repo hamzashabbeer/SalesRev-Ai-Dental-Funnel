@@ -2550,6 +2550,8 @@
             padding: 3.5rem 2rem;
             text-align: center;
             overflow: hidden;
+            /* 'clip' can't be scrolled, so the booking form's error notices can't push the heading out of view */
+            overflow: clip;
             box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
             border: 1px solid rgba(255, 255, 255, 0.06);
             z-index: 1;
@@ -2559,10 +2561,8 @@
         .cta-billboard::before {
             content: '';
             position: absolute;
-            bottom: -80px; left: 50%;
-            transform: translateX(-50%);
-            width: 700px; height: 350px;
-            background: radial-gradient(ellipse, rgba(220, 38, 38, 0.22) 0%, transparent 70%);
+            inset: 0;
+            background: radial-gradient(495px 247px at 50% calc(100% - 95px), rgba(220, 38, 38, 0.22) 0%, transparent 70%);
             pointer-events: none;
             z-index: 0;
         }
@@ -3183,6 +3183,7 @@
     background: #ffffff;
     border-radius: 16px;
     overflow: hidden;
+    overflow: clip;
 }
 
 .booking-calendar-frame iframe {

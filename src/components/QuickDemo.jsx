@@ -209,6 +209,7 @@ export default function QuickDemo() {
             border: 1px solid var(--border-light);
             box-shadow: 0 40px 80px -20px rgba(13, 31, 60, 0.15);
             overflow: hidden;
+            overflow: clip;
             position: relative;
             z-index: 2;
             display: flex;
